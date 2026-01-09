@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode Stats Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📊 LeetCode Stats Dashboard</h1>
+            <p class="subtitle">Track your coding progress</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input 
+                    type="text" 
+                    id="username" 
+                    placeholder="Enter LeetCode username..." 
+                    class="input-field"
+                    onkeypress="handleKeyPress(event)"
+                >
+                <button onclick="fetchUserData()" class="btn-search">Search</button>
+            </div>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading profile...</p>
+        </div>
+
+        <div id="error" class="error-box hidden"></div>
+
+        <div id="profileContainer" class="profile-container hidden">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-info">
+                    <h2 id="profileUsername"></h2>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Ranking</span>
+                            <span id="profileRanking" class="stat-value">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Reputation</span>
+                            <span id="profileReputation" class="stat-value">-</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Acceptance Rate</span>
+                            <span id="profileAcceptance" class="stat-value">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card total">
+                    <div class="stat-number" id="totalSolved">0</div>
+                    <div class="stat-label">Total Solved</div>
+                </div>
+                <div class="stat-card easy">
+                    <div class="stat-number" id="easySolved">0</div>
+                    <div class="stat-label">Easy</div>
+                </div>
+                <div class="stat-card medium">
+                    <div class="stat-number" id="mediumSolved">0</div>
+                    <div class="stat-label">Medium</div>
+                </div>
+                <div class="stat-card hard">
+                    <div class="stat-number" id="hardSolved">0</div>
+                    <div class="stat-label">Hard</div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-section">
+                <h3>Difficulty Distribution</h3>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div id="easyBar" class="progress-fill easy-fill"></div>
+                        <div id="mediumBar" class="progress-fill medium-fill"></div>
+                        <div id="hardBar" class="progress-fill hard-fill"></div>
+                    </div>
+                    <div class="progress-legend">
+                        <div class="legend-item">
+                            <span class="legend-color easy"></span>
+                            <span>Easy: <span id="easyPercent">0%</span></span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color medium"></span>
+                            <span>Medium: <span id="mediumPercent">0%</span></span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color hard"></span>
+                            <span>Hard: <span id="hardPercent">0%</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Submissions -->
+            <div class="recent-section">
+                <h3>Recent Submissions</h3>
+                <div id="recentSubmissions" class="submissions-list">
+                    <p class="no-data">No recent submissions available</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
