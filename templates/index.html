@@ -11,19 +11,55 @@
         <header class="header">
             <h1>📊 LeetCode Stats Dashboard</h1>
             <p class="subtitle">Track your coding progress</p>
+            
+            <!-- Tab Switcher -->
+            <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;">
+                <button onclick="switchTab('single')" id="tab-single" class="tab-btn active">Single User</button>
+                <button onclick="switchTab('compare')" id="tab-compare" class="tab-btn">Compare Users</button>
+            </div>
         </header>
 
-        <div class="search-section">
+        <!-- Single User Search -->
+        <div id="singleUserSection" class="search-section">
             <div class="search-box">
                 <input 
                     type="text" 
-                    id="username" 
+                    id="singleUsername" 
                     placeholder="Enter LeetCode username..." 
                     class="input-field"
-                    onkeypress="handleKeyPress(event)"
+                    onkeypress="handleKeyPressSingle(event)"
                 >
-                <button onclick="fetchUserData()" class="btn-search">Search</button>
+                <button onclick="fetchSingleUser()" class="btn-search">Search</button>
             </div>
+        </div>
+
+        <!-- Compare Users Search -->
+        <div id="compareUserSection" class="search-section hidden">
+            <div class="search-box ">
+                <input 
+                    type="text" 
+                    id="username1" 
+                    placeholder="Username 1 (required)" 
+                    class="input-field"
+                    onkeypress="handleKeyPressCompare(event)"
+                >
+                <input 
+                    type="text" 
+                    id="username2" 
+                    placeholder="Username 2 (required)" 
+                    class="input-field"
+                    onkeypress="handleKeyPressCompare(event)"
+                >
+                <input 
+                    type="text" 
+                    id="username3" 
+                    placeholder="Username 3 (optional)" 
+                    class="input-field"
+                    onkeypress="handleKeyPressCompare(event)"
+                >
+                <button onclick="compareUsers()" class="btn-search">Compare</button>
+            </div>
+            <p class="subtitle" style="text-align:center;margin-top:12px;color:var(--text-secondary);">Enter two or three LeetCode usernames to compare recent solved problems</p>
         </div>
 
         <div id="loading" class="loading hidden">
@@ -34,7 +70,6 @@
         <div id="error" class="error-box hidden"></div>
 
         <div id="profileContainer" class="profile-container hidden">
-            <!-- Profile Header -->
             <div class="profile-header">
                 <div class="profile-info">
                     <h2 id="profileUsername"></h2>
@@ -55,7 +90,6 @@
                 </div>
             </div>
 
-            <!-- Main Stats Cards -->
             <div class="stats-grid">
                 <div class="stat-card total">
                     <div class="stat-number" id="totalSolved">0</div>
@@ -75,7 +109,6 @@
                 </div>
             </div>
 
-            <!-- Progress Bar -->
             <div class="progress-section">
                 <h3>Difficulty Distribution</h3>
                 <div class="progress-container">
@@ -101,7 +134,6 @@
                 </div>
             </div>
 
-            <!-- Recent Submissions -->
             <div class="recent-section">
                 <h3>Recent Submissions</h3>
                 <div id="recentSubmissions" class="submissions-list">
@@ -109,8 +141,35 @@
                 </div>
             </div>
         </div>
+
+        <div id="compareResults" class="profile-container hidden" style="margin-top:30px;">
+            <h3>Comparison Results</h3>
+            <div id="userCards" style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;"></div>
+            <div id="comparisonTableContainer"></div>
+        </div>
     </div>
 
+    <style>
+        .tab-btn {
+            padding: 10px 20px;
+            border: 2px solid var(--border-color);
+            background-color: transparent;
+            color: var(--text-secondary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+        .tab-btn:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+    </style>
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>

@@ -18,7 +18,6 @@ def fetch_leetcode_profile(username: str):
     """
     graphql_url = f"{BASE_URL}/graphql"
     
-    # More comprehensive headers to mimic real browser
     headers = {
         "Content-Type": "application/json",
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
@@ -36,7 +35,6 @@ def fetch_leetcode_profile(username: str):
         "sec-ch-ua-platform": '"Windows"'
     }
     
-    # Query to get user stats
     query = """
     query getUserProfile($username: String!) {
         matchedUser(username: $username) {
@@ -54,7 +52,7 @@ def fetch_leetcode_profile(username: str):
             }
             submissionCalendar
         }
-        recentSubmissionList(username: $username, limit: 20) {
+        recentSubmissionList(username: $username, limit: 100) {
             title
             titleSlug
             timestamp
@@ -70,20 +68,16 @@ def fetch_leetcode_profile(username: str):
         "operationName": "getUserProfile"
     }
     
-    # Use session to maintain cookies
     session = requests.Session()
     
     try:
-        # First, visit the profile page to get cookies
         profile_url = f"{BASE_URL}/{username}/"
         session.get(profile_url, headers={
             "User-Agent": headers["User-Agent"]
         }, timeout=10)
         
-        # Small delay to avoid rate limiting
         time.sleep(0.5)
         
-        # Now make GraphQL request with session cookies
         resp = session.post(graphql_url, json=payload, headers=headers, timeout=10)
         
         if resp.status_code != 200:
@@ -100,7 +94,6 @@ def fetch_leetcode_profile(username: str):
         if not matched_user:
             return {"error": f"User {username} not found"}
         
-        # Parse submission stats
         submit_stats = matched_user.get("submitStats", {}).get("acSubmissionNum", [])
         total_solved = sum(item["count"] for item in submit_stats)
         
@@ -117,7 +110,7 @@ def fetch_leetcode_profile(username: str):
             "hard_solved": hard,
             "ranking": matched_user.get("profile", {}).get("ranking"),
             "reputation": matched_user.get("profile", {}).get("reputation"),
-            "recent_submissions": recent_subs[:10]
+            "recent_submissions": recent_subs
         }
         
     except requests.exceptions.Timeout:
@@ -139,7 +132,7 @@ def fetch_leetcode_stats_alternative(username: str):
     }
     
     try:
-        resp = requests.get(url, headers=headers, timeout=10)
+        resp = requests.get(url, headers=headers, timeout=20)
         
         if resp.status_code == 200:
             data = resp.json()
@@ -168,10 +161,8 @@ def root():
 
 @app.route("/api/leetcode/<username>", methods=["GET"])
 def leetcode_lookup(username):
-    # Method 1: Try direct GraphQL
     data = fetch_leetcode_profile(username)
     
-    # Method 2: If GraphQL fails, try alternative API
     if "error" in data:
         print(f"Primary method failed: {data['error']}")
         print("Trying alternative API...")

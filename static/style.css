@@ -58,6 +58,9 @@ body {
 .search-section {
     display: flex;
     justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-direction: column;
     margin-bottom: 40px;
 }
 
@@ -66,6 +69,8 @@ body {
     gap: 10px;
     width: 100%;
     max-width: 500px;
+    align-items: center;
+    justify-content: center;
 }
 
 .input-field {
